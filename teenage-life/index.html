@@ -1,0 +1,110 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>单词小岛 · Teenage Life</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ed;color:#163d36;font:16px "Microsoft YaHei",sans-serif}main{max-width:860px;margin:auto;padding:22px 14px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:26px}b{font-size:20px}button,select,textarea{font:inherit;font-weight:600;color:inherit;background:white;padding:10px 14px;border:1px solid #d4dfd4;border-radius:14px;cursor:pointer;touch-action:manipulation}button:active{transform:translateY(2px)}button:disabled{opacity:.4;cursor:default}small{color:#59766b;font-weight:bold}h1{font-size:clamp(26px,5vw,40px);margin:6px 0 18px;letter-spacing:-1px}nav{background:#e4ebde;border-radius:17px;padding:5px}nav button{flex:1;border:none;background:none}.on,.primary{color:white;background:#126853}.row{margin:16px 0;flex-wrap:wrap}progress{accent-color:#138363;width:100%;height:10px}section{background:#edf2e6;border:1px solid #dae3d4;border-radius:24px;padding:18px;position:relative;text-align:center}#board{display:grid;grid-template-columns:1fr 1fr;gap:11px 12%;position:relative}#board button{min-width:0;overflow-wrap:anywhere;box-shadow:0 3px #ccdaca;min-height:55px;font-size:clamp(15px,2.6vw,21px)}#board button:nth-child(odd){color:#294782}#board .pick{background:#fff1b3;border-color:#ebad31}#board .ok{background:#cff2d7;opacity:1;color:#287656;box-shadow:none}#board .bad,.bad{background:#ffd4c8!important}#msg{min-height:32px;font-weight:bold;margin:0 0 10px}svg{pointer-events:none;position:absolute;inset:0;width:100%;height:100%}.field{background:linear-gradient(#c5edfc 0 19%,#d5efac 19%,#a6d781)}#holes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 6px;padding-top:16px}.hole{position:relative;background:transparent;border:none;min-width:0;height:125px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:end}.hole:before{content:"";width:84%;height:27px;background:#70492c;border-radius:50%;position:absolute;bottom:14px;box-shadow:0 5px #e3bc71}.mole{display:block;position:relative;background:#a8643e;border-radius:50% 50% 22% 22%;width:74px;height:70px;border:3px solid #673e2e;animation:pop .32s ease-out;box-shadow:-22px -16px 0 -17px #744028,22px -16px 0 -17px #744028}.mole:before{content:"";position:absolute;width:7px;height:10px;border-radius:50%;background:#2c2119;top:20px;left:15px;box-shadow:31px 0 #2c2119,-6px 12px 0 1px #ef9478,37px 12px 0 1px #ef9478}.mole:after{content:"▼";font-size:14px;position:absolute;left:16px;top:30px;border-radius:50%;background:#ffe3ba;color:#472517;width:36px;height:24px}.label{background:#fff9dc;border:2px solid #87582f;border-radius:10px;position:relative;width:100%;padding:6px 1px;overflow-wrap:anywhere;font-size:clamp(13px,2.1vw,19px)}@keyframes pop{from{transform:translateY(28px) scale(.5);opacity:0}}#target{font-size:26px;font-weight:bold}.hit .mole{transform:translateY(20px)}.hit .label{background:#58eb9b}dialog{border:0;border-radius:22px;width:min(94%,540px);color:inherit}dialog::backdrop{background:#103e3877}textarea{width:100%;height:45vh;font-weight:400}footer{text-align:center;color:#567368;font-size:14px} @media(max-width:520px){section{padding:12px 7px}button,select{padding:9px;font-size:14px}#board{gap:9px 8%}#board button{padding:6px 2px}header{margin-bottom:15px}.hole{height:120px}.row{margin:12px 0}}
+.home{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid #d4dfd4;border-radius:14px;background:white;color:#163d36;text-decoration:none;font-size:20px;line-height:1;flex:0 0 auto;touch-action:manipulation}.home:hover{background:#f3f8ef}.home:active{transform:translateY(2px)}header{flex-wrap:wrap}header>div{display:flex;align-items:center;gap:6px}</style>
+<main><header><b>🏝️ 单词小岛</b><div><a id="home" class="home" href="../" title="返回演示主页" aria-label="返回演示主页">⌂</a> <button id="wrong">错词 0</button> <button id="edit">词表</button></div></header>
+<small id="book">人教版 · 高中英语必修一　/　UNIT 01</small><h1 id="title">Teenage Life</h1>
+<nav><button id="pairs">🧩 单词连连看</button><button id="moles">🔨 打地鼠</button></nav>
+<div class="row"><select id="group" aria-label="选择分组"></select><strong id="score"></strong><button id="reset">↻ 重玩</button></div>
+<section id="panel"><div id="msg" aria-live="polite"></div><div id="play"></div></section>
+<div class="row"><button id="prev">← 上一组</button><button class="primary" id="next">下一组 →</button></div>
+<footer id="foot"></footer></main>
+<dialog id="modal"><div id="content"></div><p><button id="close">关闭</button></p></dialog>
+<script>
+const raw=`teenage 青少年时期的
+teenager 青少年
+ballet 芭蕾舞
+volunteer 志愿者
+debate 辩论
+prefer 更喜欢
+prefer … to … 比起后者更喜欢前者
+content 内容
+movement 动作；运动
+greenhouse 温室
+clean up 打扫干净
+suitable 合适的
+suitable for 适合于
+actually 事实上
+challenge 挑战
+title 标题；头衔
+topic 话题
+freshman 一年级新生
+confusing 令人困惑的
+confuse 使人困惑
+confused 感到困惑的
+fluent 流利的
+graduate 毕业；毕业生
+recommend 推荐；建议
+sign up (for sth) 报名参加
+advanced 高级的；先进的
+advance 前进；进步
+literature 文学
+extra-curricular 课外的
+extra 额外的
+obviously 显然
+quit 停止；退出
+responsible 负责的
+responsibility 责任
+be responsible for 对……负责
+solution 解决办法
+schedule 日程安排
+editor 编辑
+plate 盘子
+adventure 冒险
+youth 青春
+survival 生存；幸存
+expert 专家
+behaviour 行为
+generation 一代人
+attract 吸引
+be attracted to 被……吸引
+focus 集中；焦点
+focus on 集中于
+addicted 上瘾的
+addict 上瘾者
+addicted to 对……入迷
+adult 成年人`
+const $=id=>document.getElementById(id),btn=(txt,fn,cls='')=>{let b=document.createElement('button');b.textContent=txt;b.onclick=fn;b.className=cls;return b}
+function mix(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let words,groups,idx=0,mode=0,miss=new Set(),review=null,round,done,errors,lock,timer,sel,lines,order
+const panel=$('panel'),play=$('play'),msg=$('msg'),group=$('group'),modal=$('modal'),content=$('content')
+function load(s){
+let a=s.trim().split(/\n/).filter(x=>x.trim()).map(x=>x.trim().match(/^(.+?)\s+([\u3400-\u9fff].*)$/)?.slice(1))
+if(a.length<2||a.some(x=>!x)||[0,1].some(k=>new Set(a.map(x=>x[k])).size<a.length))return alert('至少两行，英文和中文用空格隔开，单词和释义各自不能重复。')
+words=a;groups=[];group.replaceChildren()
+for(let i=0;i<a.length;){let n=a.length-i===7?5:6;groups.push(a.slice(i,i+n));group.add(new Option('第 '+groups.length+' 组 · '+groups.at(-1).length+' 词',groups.length-1));i+=n}
+$('book').textContent=s===raw?'人教版 · 高中英语必修一　/　UNIT 01':'我的词表';$('title').textContent=s===raw?'Teenage Life':'自定义练习'
+miss.clear();modal.close();go(0)}
+function go(i){idx=i;review=null;start()}
+function stats(){$('score').textContent=done+' / '+round.length+'　答错 '+errors;$('wrong').textContent='错词 '+miss.size}
+function start(){
+clearTimeout(timer);lock=false;done=errors=0;sel=null;lines=[];round=review||groups[idx];order=mix(round);group.value=review?'':idx
+$('prev').disabled=!review&&!idx;$('prev').textContent=review?'返回原组':'← 上一组';$('next').textContent=review?'退出复习':idx===groups.length-1?'回到首组':'下一组 →'
+$('pairs').className=mode?'':'on';$('moles').className=mode?'on':'';panel.className=mode?'field':'';stats()
+if(mode)return ask()
+msg.textContent='点一个英文，再点对应的中文';play.innerHTML='<div id="board"><svg></svg></div>'
+let right=mix(round);order.forEach((w,i)=>[w,right[i]].forEach((v,k)=>{let b=btn(v[k],()=>choose(b,v,k));$('board').append(b)}))}
+function draw(){let board=$('board');if(!board)return;let svg=board.firstChild;svg.replaceChildren();for(let [a,b] of lines){let l=document.createElementNS(svg.namespaceURI,'line');[a.offsetWidth,a.offsetTop+a.offsetHeight/2,b.offsetLeft,b.offsetTop+b.offsetHeight/2].forEach((v,i)=>l.setAttribute(['x1','y1','x2','y2'][i],v));l.setAttribute('stroke','#40a580');l.setAttribute('stroke-width',3);svg.append(l)}}
+new ResizeObserver(draw).observe(play)
+function choose(b,v,k){
+if(lock)return
+if(!sel||sel.k===k){sel?.b.classList.remove('pick');sel={b,v,k};b.classList.add('pick');msg.textContent=k?'请选择英文':'请选择中文';return}
+let a=sel;sel=null;a.b.classList.remove('pick')
+if(a.v!==v){mistake(a.v,b);return}
+lines.push(k?[a.b,b]:[b,a.b]);for(let el of [a.b,b]){el.disabled=true;el.className='ok'}draw();correct(v)}
+function mistake(w,b){errors++;miss.add(w);stats();lock=true;b.classList.add('bad');msg.textContent='再试试 · '+w.join(' = ');timer=setTimeout(()=>{lock=false;b.classList.remove('bad');msg.textContent=mode?'找出对应的英文':'重新选一对'},1250)}
+function correct(w){done++;stats();msg.textContent='✓ '+w.join(' = ');if(done===round.length||mode){lock=true;timer=setTimeout(()=>{lock=false;if(done<round.length)return ask()
+panel.className='';msg.textContent=errors?'全部完成！答错 '+errors+' 次':'全对！一击即中';play.innerHTML='<h1>🏆 '+done+' / '+done+'</h1>';if(miss.size)play.append(btn('再练错词',retry,'primary'));play.append(btn(mode?'玩连连看':'玩打地鼠',()=>{mode=1-mode;start()}))},650)}}
+function ask(){let w=order[done];msg.textContent='敲中对应的英文地鼠';play.innerHTML='<div id="target"></div><div id="holes"></div>';$('target').textContent=w[1]
+let choices=mix([w,...mix(round.filter(x=>x!==w)).slice(0,5)])
+for(let x of mix(words))if(choices.length<6&&!choices.includes(x))choices.push(x)
+let spots=mix([0,1,2,3,4,5,6,7,8]).slice(0,choices.length)
+for(let i=0;i<9;i++){let v=choices[spots.indexOf(i)],b=btn('',()=>{if(lock||!v)return;if(v!==w)return mistake(w,b.lastChild);b.classList.add('hit');correct(w)},'hole')
+if(v){b.innerHTML='<span class="mole"></span><span class="label"></span>';b.lastChild.textContent=v[0]}else b.disabled=true;$('holes').append(b)}}
+function retry(){if(!miss.size)return;review=mix(miss).slice(0,6);mode=1;modal.close();start()}
+$('wrong').onclick=()=>{content.replaceChildren();let p=document.createElement('p');p.style.whiteSpace='pre-line';p.textContent=miss.size?[...miss].map(x=>x.join('　')).join('\n'):'本次还没有错词。';content.append(p);if(miss.size)content.append(btn('随机复习至多 6 词',retry,'primary'),btn('清空记录',()=>{miss.clear();stats();modal.close()}));modal.showModal()}
+$('edit').onclick=()=>{content.innerHTML='<h3>词表 · '+words.length+' 词</h3><p>每行一个英文和中文，用空格隔开。应用后重新分组并清空错词。</p><textarea></textarea>';let t=content.querySelector('textarea');t.value=words.map(x=>x.join(' ')).join('\n');content.append(btn('应用词表',()=>load(t.value),'primary'),btn('恢复教材词表',()=>load(raw)));modal.showModal()}
+$('close').onclick=()=>modal.close();$('pairs').onclick=()=>{mode=0;start()};$('moles').onclick=()=>{mode=1;start()};$('reset').onclick=start;group.onchange=()=>go(+group.value);$('prev').onclick=()=>go(review?idx:idx-1);$('next').onclick=()=>go(review?idx:(idx+1)%groups.length)
+$('foot').textContent='错词与自定义词表仅在本次打开期间保留';load(raw)
+</script></html>
